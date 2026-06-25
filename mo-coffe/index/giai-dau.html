@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>Thông Tin Giải Đấu - MƠ Coffee + Tea</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS bổ sung để dựng đúng form giải thưởng và lịch trình như ảnh mẫu */
+        .prize-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .prize-card {
+            background: rgba(31, 27, 21, 0.6);
+            border: 1px solid #c7923e;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+        .prize-card i {
+            font-size: 28px;
+            color: #ffe195;
+            margin-bottom: 8px;
+        }
+        .prize-card.first i { color: #ffd700; }
+        .prize-card.second i { color: #c0c0c0; }
+        .prize-card.third i { color: #cd7f32; }
+        
+        .prize-title { font-size: 11px; color: #e6e6e6; text-transform: uppercase; }
+        .prize-amount { font-size: 16px; color: #ffe195; font-weight: bold; margin-top: 5px; }
+
+        .timeline {
+            margin-top: 20px;
+            padding-left: 10px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 25px;
+            padding-bottom: 20px;
+            border-left: 1px dashed #c7923e;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 11px;
+            height: 11px;
+            background: #ffe195;
+            border-radius: 50%;
+            border: 2px solid #1f1b15;
+        }
+        .timeline-date { color: #ffe195; font-size: 12px; font-weight: bold; }
+        .timeline-text { color: #e6e6e6; font-size: 14px; margin-top: 3px; }
+    </style>
+</head>
+<body>
+
+<!-- CỤM HEADER NÂNG CẤP: LOGO SẮC NÉT & KÍCH HOẠT DẤU 3 VẠCH -->
+<header class="header" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #16130e; border-bottom: 1px solid #2e261c;">
+    <!-- Nút 3 vạch -->
+    <div class="menu-toggle" id="openMenuBtn" style="cursor: pointer; padding: 5px; font-size: 20px; color: #fff;">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+    
+    <!-- Phần Logo tinh chỉnh thẩm mỹ cao chống mờ và vỡ chữ -->
+    <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../image/mo.jpg" alt="Logo Mơ" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #c7923e; box-shadow: 0 0 8px rgba(199, 146, 62, 0.4); image-rendering: -webkit-optimize-contrast;">
+        <div style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <span style="font-weight: 800; font-size: 15px; letter-spacing: 1.5px; color: #fff; line-height: 1.1; font-family: sans-serif;">MƠ</span>
+            <span style="color: #c7923e; font-size: 9px; font-weight: 500; letter-spacing: 1px; margin-top: 1px;">COFFEE + TEA</span>
+        </div>
+    </div>
+    
+    <!-- Nút Admin bên phải -->
+    <a href="admin.html" style="color: #aaa; text-decoration: none; font-size: 18px; padding: 5px;">
+        <i class="fa-solid fa-user-tie"></i>
+    </a>
+</header>
+
+<!-- GIAO DIỆN MENU TRƯỢT ẨN DƯỚI NỀN -->
+<div class="sidebar-overlay" id="menuOverlay"></div>
+<div class="sidebar-menu" id="sideMenu">
+    <div class="sidebar-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="../image/mo.jpg" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c7923e;">
+            <span style="color: #ffe195; font-weight: bold; font-size: 13px; letter-spacing: 0.5px;">DANH MỤC MENU</span>
+        </div>
+        <div class="sidebar-close" id="closeMenuBtn">&times;</div>
+    </div>
+    <div class="sidebar-links">
+        <a href="index.html" class="sidebar-link" id="side-home"><i class="fa-solid fa-house" style="width: 20px; color: #c7923e;"></i> Trang chủ</a>
+        <a href="giai-dau.html" class="sidebar-link" id="side-match"><i class="fa-solid fa-trophy" style="width: 20px; color: #c7923e;"></i> Thông tin giải đấu</a>
+        <a href="the-le.html" class="sidebar-link" id="side-rule"><i class="fa-solid fa-file-invoice" style="width: 20px; color: #c7923e;"></i> Thể lệ tham gia</a>
+        <a href="lien-he.html" class="sidebar-link" id="side-contact"><i class="fa-solid fa-envelope" style="width: 20px; color: #c7923e;"></i> Liên hệ Ban tổ chức</a>
+        <div style="margin: 15px 0; border-top: 1px solid #2e261c;"></div>
+        <a href="admin.html" class="sidebar-link" style="color: #ffe195; background: rgba(255,225,149,0.03);"><i class="fa-solid fa-user-shield" style="width: 20px;"></i> Trang quản trị (Admin)</a>
+    </div>
+</div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">GIẢI ĐẤU</span>
+            <h1 style="font-size: 32px;">LIÊN QUÂN MỞ RỘNG</h1>
+            <p>TRANH TÀI ĐỈNH CAO - CHINH PHỤC VINH QUANG</p>
+        </div>
+
+        <div class="quick-info" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: rgba(31,27,21,0.8); padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); margin-top: 20px;">
+            <div><i class="fa-solid fa-users" style="color:#ffe195;"></i> <span style="font-size:12px; color:#aaa;">Quy mô:</span><br><strong>20 Đội (100 người)</strong></div>
+            <div><i class="fa-solid fa-gamepad" style="color:#ffe195;"></i> <span style="font-size:12px; color:#aaa;">Thể thức:</span><br><strong>5v5 Đấu loại</strong></div>
+            <div><i class="fa-solid fa-calendar-days" style="color:#ffe195;"></i> <span style="font-size:12px; color:#aaa;">Thời gian:</span><br><strong>01/06 - 23/06/2026</strong></div>
+            <div><i class="fa-solid fa-trophy" style="color:#ffe195;"></i> <span style="font-size:12px; color:#aaa;">Thi đấu:</span><br><strong>Công bố sau bốc thăm</strong></div>
+        </div>
+    </section>
+
+    <section class="registration-section" style="margin-top: 20px;">
+        <h2 style="text-align: center; color: #ffe195; font-size: 18px; letter-spacing: 1px;">CƠ CẤU GIẢI THƯỞNG</h2>
+        
+        <div class="prize-container">
+            <div class="prize-card first">
+                <i class="fa-solid fa-trophy"></i>
+                <div class="prize-title">Giải Nhất</div>
+                <div class="prize-amount">1.000.000 VNĐ</div>
+            </div>
+            <div class="prize-card second">
+                <i class="fa-solid fa-medal"></i>
+                <div class="prize-title">Giải Nhì</div>
+                <div class="prize-amount">500.000 VNĐ</div>
+            </div>
+            <div class="prize-card third">
+                <i class="fa-solid fa-medal"></i>
+                <div class="prize-title">Giải Ba</div>
+                <div class="prize-amount">250.000 VNĐ</div>
+            </div>
+            <div class="prize-card">
+                <i class="fa-solid fa-gift"></i>
+                <div class="prize-title">Khuyến Khích</div>
+                <div class="prize-amount">VOUCHER TỪ QUÁN</div>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 11px; color: #aaa; margin-top: 10px; font-style: italic;">* Cơ cấu giải thưởng có thể thay đổi theo quyết định của BTC</p>
+    </section>
+
+    <section class="registration-section" style="margin-top: 25px; margin-bottom: 100px;">
+        <h2 style="text-align: center; color: #ffe195; font-size: 18px; letter-spacing: 1px;">LỊCH TRÌNH DỰ KIẾN</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">01/06 - 10/06</div>
+                <div class="timeline-text">Mở cổng đăng ký trực tuyến công khai</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">11/06 - 12/06</div>
+                <div class="timeline-text">Xác nhận danh sách đội trưởng và bốc thăm chia bảng</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">15/06 - 22/06</div>
+                <div class="timeline-text">Vòng loại trực tiếp cực kỳ kịch tính</div>
+            </div>
+            <div class="timeline-item" style="border-left: none; padding-bottom: 0;">
+                <div class="timeline-date">23/06</div>
+                <div class="timeline-text">Trận Chung kết tổng và Lễ trao giải tại quán</div>
+            </div>
+        </div>
+    </section>
+
+<!-- FOOTER NAVIGATION BAR CHO TRANG GIẢI ĐẤU (ĐÃ SỬA LỖI SÁNG ĐÈN) -->
+<div style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #1a1610; border-top: 1px solid #c7923e; display: flex; justify-content: space-around; padding: 10px 0; z-index: 999;">
+    <!-- Trang chủ (Màu xám) -->
+    <a href="index.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+        <i class="fa-solid fa-house" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Trang chủ
+    </a>
+    
+    <!-- Giải đấu (Đã sửa: Đổi thành màu vàng sáng và in đậm) -->
+    <a href="giai-dau.html" style="text-align: center; color: #ffe195; text-decoration: none; font-size: 11px; flex: 1; font-weight: bold;">
+        <i class="fa-solid fa-trophy" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Giải đấu
+    </a>
+    
+    <!-- Thể lệ (Màu xám) -->
+    <a href="the-le.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+        <i class="fa-solid fa-file-invoice" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Thể lệ
+    </a>
+    
+    <!-- Liên hệ (Đã sửa: Đổi lại thành màu xám thường) -->
+    <a href="lien-he.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+        <i class="fa-solid fa-envelope" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Liên hệ
+    </a>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const openBtn = document.getElementById('openMenuBtn');
+        const closeBtn = document.getElementById('closeMenuBtn');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('menuOverlay');
+
+        // Bấm dấu 3 vạch để mở menu ra
+        openBtn.addEventListener('click', function() {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        // Bấm dấu X để đóng menu lại
+        closeBtn.addEventListener('click', function() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Bấm ra vùng đen mờ phía ngoài để đóng menu nhanh
+        overlay.addEventListener('click', function() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Tự động tìm trang đang mở để sáng đèn (Highlight) trong thanh menu trượt
+        const currentUrl = window.location.pathname;
+        if (currentUrl.includes('index.html') || currentUrl.endsWith('/')) {
+            document.getElementById('side-home').classList.add('active');
+        } else if (currentUrl.includes('giai-dau.html')) {
+            document.getElementById('side-match').classList.add('active');
+        } else if (currentUrl.includes('the-le.html')) {
+            document.getElementById('side-rule').classList.add('active');
+        } else if (currentUrl.includes('lien-he.html')) {
+            document.getElementById('side-contact').classList.add('active');
+        }
+    });</script>
+</body>
+</html>

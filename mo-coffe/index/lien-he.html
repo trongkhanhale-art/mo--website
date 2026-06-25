@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - MƠ Coffee + Tea</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS thiết kế riêng cho các ô thông tin liên hệ tĩnh */
+        .contact-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #3d3529;
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        /* Hiệu ứng khi di chuột hoặc bấm vào nút */
+        .contact-card:hover {
+            border-color: #c7923e;
+            background: rgba(199, 146, 62, 0.05);
+            transform: translateY(-2px);
+        }
+        .contact-card i {
+            font-size: 22px;
+            color: #ffe195;
+            width: 30px;
+            text-align: center;
+        }
+        .contact-details h3 {
+            font-size: 11px;
+            color: #a09e99;
+            margin: 0 0 4px 0;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .contact-details p {
+            font-size: 14px;
+            color: #ffffff;
+            margin: 0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .contact-details p.highlight {
+            color: #ffe195;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<!-- CỤM HEADER NÂNG CẤP: LOGO SẮC NÉT & KÍCH HOẠT DẤU 3 VẠCH -->
+<header class="header" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #16130e; border-bottom: 1px solid #2e261c;">
+    <!-- Nút 3 vạch -->
+    <div class="menu-toggle" id="openMenuBtn" style="cursor: pointer; padding: 5px; font-size: 20px; color: #fff;">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+    
+    <!-- Phần Logo tinh chỉnh thẩm mỹ cao chống mờ và vỡ chữ -->
+    <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../image/mo.jpg" alt="Logo Mơ" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #c7923e; box-shadow: 0 0 8px rgba(199, 146, 62, 0.4); image-rendering: -webkit-optimize-contrast;">
+        <div style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <span style="font-weight: 800; font-size: 15px; letter-spacing: 1.5px; color: #fff; line-height: 1.1; font-family: sans-serif;">MƠ</span>
+            <span style="color: #c7923e; font-size: 9px; font-weight: 500; letter-spacing: 1px; margin-top: 1px;">COFFEE + TEA</span>
+        </div>
+    </div>
+    
+    <!-- Nút Admin bên phải -->
+    <a href="admin.html" style="color: #aaa; text-decoration: none; font-size: 18px; padding: 5px;">
+        <i class="fa-solid fa-user-tie"></i>
+    </a>
+</header>
+
+<!-- GIAO DIỆN MENU TRƯỢT ẨN DƯỚI NỀN -->
+<div class="sidebar-overlay" id="menuOverlay"></div>
+<div class="sidebar-menu" id="sideMenu">
+    <div class="sidebar-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="../image/mo.jpg" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c7923e;">
+            <span style="color: #ffe195; font-weight: bold; font-size: 13px; letter-spacing: 0.5px;">DANH MỤC MENU</span>
+        </div>
+        <div class="sidebar-close" id="closeMenuBtn">&times;</div>
+    </div>
+    <div class="sidebar-links">
+        <a href="index.html" class="sidebar-link" id="side-home"><i class="fa-solid fa-house" style="width: 20px; color: #c7923e;"></i> Trang chủ</a>
+        <a href="giai-dau.html" class="sidebar-link" id="side-match"><i class="fa-solid fa-trophy" style="width: 20px; color: #c7923e;"></i> Thông tin giải đấu</a>
+        <a href="the-le.html" class="sidebar-link" id="side-rule"><i class="fa-solid fa-file-invoice" style="width: 20px; color: #c7923e;"></i> Thể lệ tham gia</a>
+        <a href="lien-he.html" class="sidebar-link" id="side-contact"><i class="fa-solid fa-envelope" style="width: 20px; color: #c7923e;"></i> Liên hệ Ban tổ chức</a>
+        <div style="margin: 15px 0; border-top: 1px solid #2e261c;"></div>
+        <a href="admin.html" class="sidebar-link" style="color: #ffe195; background: rgba(255,225,149,0.03);"><i class="fa-solid fa-user-shield" style="width: 20px;"></i> Trang quản trị (Admin)</a>
+    </div>
+</div>
+
+    <!-- TIÊU ĐỀ TRANG -->
+    <section style="text-align: center; padding: 30px 15px 10px 15px;">
+        <span class="badge" style="display: inline-block;">KẾT NỐI</span>
+        <h2 style="color: #ffe195; font-size: 22px; margin-top: 10px; letter-spacing: 1px;">THÔNG TIN LIÊN HỆ</h2>
+        <p style="color: #aaa; font-size: 12px; max-width: 340px; margin: 5px auto 0 auto;">Mọi thắc mắc hoặc thông tin góp ý về giải đấu, vui lòng liên hệ trực tiếp với chúng tôi qua các kênh dưới đây.</p>
+    </section>
+
+    <!-- KHU VỰC HIỂN THỊ THÔNG TIN LIÊN HỆ -->
+    <section class="registration-section" style="margin-bottom: 120px;">
+        <div class="contact-info-container">
+            
+            <!-- 1. SỐ ĐIỆN THOẠI QUÁN -->
+            <a href="tel:0901234567" class="contact-card">
+                <i class="fa-solid fa-phone-volume"></i>
+                <div class="contact-details">
+                    <h3>Số điện thoại Hotline</h3>
+                    <p class="highlight">082 555 5822</p>
+                </div>
+            </a>
+
+            <!-- 2. TRANG FB THỨ NHẤT (FANPAGE CỦA QUÁN) -->
+            <!-- Bạn hãy thay link facebook.com/page1 ở href bằng link thật -->
+            <a href="https://www.facebook.com/share/1DvGjHpFUN/?mibextid=wwXIfr" target="_blank" class="contact-card">
+                <i class="fa-brands fa-facebook"></i>
+                <div class="contact-details">
+                    <h3>Fanpage Facebook</h3>
+                    <p>MƠ Coffee + Tea <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px; color: #aaa; margin-left: 3px;"></i></p>
+                </div>
+            </a>
+
+            <!-- 3. TRANG FB THỨ HAI (TRANG CÁ NHÂN CHỦ QUÁN) -->
+            <!-- Bạn hãy thay link facebook.com/page2 ở href bằng link thật -->
+            <a href="https://www.facebook.com/share/1CaW3H5bMQ/?mibextid=wwXIfr" target="_blank" class="contact-card">
+                <i class="fa-brands fa-facebook"></i>
+                <div class="contact-details">
+                    <h3>Fanpage Facebook</h3>
+                    <p>MƠ Coffee + Tea <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px; color: #aaa; margin-left: 3px;"></i></p>
+                </div>
+            </a>
+
+            <!-- 4. ĐỊA CHỈ QUÁN -->
+            <div class="contact-card" style="cursor: default;">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="contact-details">
+                    <h3>Địa chỉ quán</h3>
+                    <p>25 ĐT328, Hồ Tràm, Hồ Chí Minh, Việt Nam</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER NAVIGATION BAR -->
+    <div style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #1a1610; border-top: 1px solid #c7923e; display: flex; justify-content: space-around; padding: 10px 0; z-index: 999;">
+        <a href="index.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+            <i class="fa-solid fa-house" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Trang chủ
+        </a>
+        <a href="giai-dau.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+            <i class="fa-solid fa-trophy" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Giải đấu
+        </a>
+        <a href="the-le.html" style="text-align: center; color: #aaa; text-decoration: none; font-size: 11px; flex: 1;">
+            <i class="fa-solid fa-file-invoice" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Thể lệ
+        </a>
+        <a href="lien-he.html" style="text-align: center; color: #ffe195; text-decoration: none; font-size: 11px; flex: 1; font-weight: bold;">
+            <i class="fa-solid fa-envelope" style="display: block; font-size: 16px; margin-bottom: 3px;"></i>Liên hệ
+        </a>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const openBtn = document.getElementById('openMenuBtn');
+        const closeBtn = document.getElementById('closeMenuBtn');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('menuOverlay');
+
+        // Bấm dấu 3 vạch để mở menu ra
+        openBtn.addEventListener('click', function() {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        // Bấm dấu X để đóng menu lại
+        closeBtn.addEventListener('click', function() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Bấm ra vùng đen mờ phía ngoài để đóng menu nhanh
+        overlay.addEventListener('click', function() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Tự động tìm trang đang mở để sáng đèn (Highlight) trong thanh menu trượt
+        const currentUrl = window.location.pathname;
+        if (currentUrl.includes('index.html') || currentUrl.endsWith('/')) {
+            document.getElementById('side-home').classList.add('active');
+        } else if (currentUrl.includes('giai-dau.html')) {
+            document.getElementById('side-match').classList.add('active');
+        } else if (currentUrl.includes('the-le.html')) {
+            document.getElementById('side-rule').classList.add('active');
+        } else if (currentUrl.includes('lien-he.html')) {
+            document.getElementById('side-contact').classList.add('active');
+        }
+    });</script>
+</body>
+</html>

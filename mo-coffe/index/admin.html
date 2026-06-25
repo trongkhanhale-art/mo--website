@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Giải Đấu - MƠ Coffee + Tea</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS riêng để ẩn hiện màn hình đăng nhập admin */
+        .login-container { padding: 40px 20px; text-align: center; margin-top: 50px; }
+        .login-container h2 { margin-bottom: 20px; }
+        .hidden { display: none !important; }
+        .admin-section { display: block; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        <div class="logo">MƠ <span>ADMIN PANEL</span></div>
+        <p class="subtitle" style="margin-top: 10px;">Vui lòng nhập mã PIN để truy cập hệ thống</p>
+        
+        <div class="input-group" style="margin-top: 30px;">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="adminPassword" placeholder="Nhập mã PIN Admin...">
+        </div>
+        <button onclick="checkPassword()" style="margin-top: 20px;">
+            <i class="fa-solid fa-key"></i> XÁC NHẬN
+        </button>
+    </div>
+
+    <div id="admin-content" class="hidden">
+<!-- CỤM HEADER NÂNG CẤP: LOGO SẮC NÉT & KÍCH HOẠT DẤU 3 VẠCH -->
+<header class="header" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #16130e; border-bottom: 1px solid #2e261c;">
+    <!-- Nút 3 vạch -->
+    <div class="menu-toggle" id="openMenuBtn" style="cursor: pointer; padding: 5px; font-size: 20px; color: #fff;">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+    
+    <!-- Phần Logo tinh chỉnh thẩm mỹ cao chống mờ và vỡ chữ -->
+    <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../image/mo.jpg" alt="Logo Mơ" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #c7923e; box-shadow: 0 0 8px rgba(199, 146, 62, 0.4); image-rendering: -webkit-optimize-contrast;">
+        <div style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <span style="font-weight: 800; font-size: 15px; letter-spacing: 1.5px; color: #fff; line-height: 1.1; font-family: sans-serif;">MƠ</span>
+            <span style="color: #c7923e; font-size: 9px; font-weight: 500; letter-spacing: 1px; margin-top: 1px;">COFFEE + TEA</span>
+        </div>
+    </div>
+    
+    <!-- Nút Admin bên phải -->
+    <a href="admin.html" style="color: #aaa; text-decoration: none; font-size: 18px; padding: 5px;">
+        <i class="fa-solid fa-user-tie"></i>
+    </a>
+</header>
+
+<!-- GIAO DIỆN MENU TRƯỢT ẨN DƯỚI NỀN -->
+<div class="sidebar-overlay" id="menuOverlay"></div>
+<div class="sidebar-menu" id="sideMenu">
+    <div class="sidebar-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="../image/mo.jpg" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c7923e;">
+            <span style="color: #ffe195; font-weight: bold; font-size: 13px; letter-spacing: 0.5px;">DANH MỤC MENU</span>
+        </div>
+        <div class="sidebar-close" id="closeMenuBtn">&times;</div>
+    </div>
+    <div class="sidebar-links">
+        <a href="index.html" class="sidebar-link" id="side-home"><i class="fa-solid fa-house" style="width: 20px; color: #c7923e;"></i> Trang chủ</a>
+        <a href="giai-dau.html" class="sidebar-link" id="side-match"><i class="fa-solid fa-trophy" style="width: 20px; color: #c7923e;"></i> Thông tin giải đấu</a>
+        <a href="the-le.html" class="sidebar-link" id="side-rule"><i class="fa-solid fa-file-invoice" style="width: 20px; color: #c7923e;"></i> Thể lệ tham gia</a>
+        <a href="lien-he.html" class="sidebar-link" id="side-contact"><i class="fa-solid fa-envelope" style="width: 20px; color: #c7923e;"></i> Liên hệ Ban tổ chức</a>
+        <div style="margin: 15px 0; border-top: 1px solid #2e261c;"></div>
+        <a href="admin.html" class="sidebar-link" style="color: #ffe195; background: rgba(255,225,149,0.03);"><i class="fa-solid fa-user-shield" style="width: 20px;"></i> Trang quản trị (Admin)</a>
+    </div>
+</div>
+
+        <section class="admin-section">
+            <h2 class="section-title"><span>DANH SÁCH ĐỘI ĐÃ ĐĂNG KÝ</span></h2>
+            <div id="admin-team-list" class="team-list-container">
+                </div>
+        </section>
+    </div>
+
+    <script src="../javascrip/admin.js"></script>
+</body>
+</html>
